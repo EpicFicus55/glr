@@ -192,7 +192,7 @@ __gl(*shader = glCreateShader(shaderType));
 readFileInto( inputFileName, &shaderSource );
 
 /* Compile the shader */
-__gl(glShaderSource(*shader, 1, &shaderSource, NULL));
+__gl(glShaderSource(*shader, 1, (const GLchar* const*)&shaderSource, NULL));
 __gl(glCompileShader(*shader ));
 
 /* Validate compilation */
@@ -223,12 +223,11 @@ static void readFileInto
 {
 /* Local variables */
 FILE*		inputStream = NULL;
-errno_t		err = 0;
 uint64_t	fileSize = 0;
 
 /* Begin the file stream. Print a message if file doesn't exist */
-err = fopen_s(&inputStream, inputFileName, "r");
-if( err )
+inputStream = fopen(inputFileName, "r");
+if(!inputStream)
 	{
 	printf("Error reading GLSL file: %s\n", inputFileName);
 	return;
@@ -243,7 +242,7 @@ rewind(inputStream);
 
 /* Allocate enough memory to keep all the contents of the file */
 *outputBuffer = (char*)calloc(fileSize, sizeof(char));
-fread_s(*outputBuffer, fileSize, 1, fileSize, inputStream);
+fread(*outputBuffer, fileSize, 1, inputStream);
 
 /* Close the file stream */
 fclose(inputStream);

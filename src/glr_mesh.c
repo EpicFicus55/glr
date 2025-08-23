@@ -10,6 +10,7 @@
 #include "glr_mesh.h"
 #include "glr_shdr.h"
 #include "glr_vertex_data.h"
+#include "glr_texture.h"
 
 static unsigned int gMeshIdx = 0;
 static char pathToModel[128];
@@ -141,8 +142,13 @@ if(!model || !modelName)
 	return;
 	}
 
-sprintf(pathToModel, "%s%s\\", GLR_MODELS_DIR, modelName);
-sprintf(pathToObj, "%s%s\\%s.obj", GLR_MODELS_DIR, modelName, modelName);
+#ifdef __linux__
+	sprintf(pathToModel, "%s%s/", GLR_MODELS_DIR, modelName);
+	sprintf(pathToObj, "%s%s/%s.obj", GLR_MODELS_DIR, modelName, modelName);
+#else
+	sprintf(pathToModel, "%s%s\\", GLR_MODELS_DIR, modelName);
+	sprintf(pathToObj, "%s%s\\%s.obj", GLR_MODELS_DIR, modelName, modelName);
+#endif
 
 /* Load the model using Assimp */
 const struct aiScene* scene = aiImportFile

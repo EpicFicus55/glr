@@ -1,7 +1,11 @@
 #pragma once
 #include <stdint.h>
 
-#define GLR_TEXTURES_DIR	"..\\Assets\\Textures\\"
+#ifdef __linux__
+	#define GLR_TEXTURES_DIR	"../Assets/Textures/"
+#else
+	#define GLR_TEXTURES_DIR	"..\\Assets\\Textures\\"
+#endif
 
 /*
  * Initializes a texture handle, loads the texture data from the 

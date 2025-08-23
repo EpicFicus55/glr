@@ -10,8 +10,8 @@
 #include "glr_core.h"
 #include "glr_camera.h"
 
-static const uint32_t  sWindowHeight = 1200;
-static const uint32_t  sWindowWidth = 1600;
+static const uint32_t  sWindowHeight = 600;
+static const uint32_t  sWindowWidth = 600;
 
 /* Camera parameters */
 vec3 cameraPos =    {0.0f, 00.0f, 3.0f};
@@ -60,6 +60,7 @@ void processGLFWMouse
 
 int main(void)
 {
+int framebufferWidth, framebufferHeight;
 GLFWwindow* wnd = createWindow(sWindowWidth, sWindowHeight);
 glrCameraType camera = { 0 };
 glrModelType backpackModel = { 0 };
@@ -69,8 +70,11 @@ glrMeshType lightMesh = { 0 };
 glrLightSourceType lightSource = { 0 };
 glrTerrainMeshType terrainMesh = { 0 };
 
+/* This is necessary on Wayland */
+glfwGetFramebufferSize(wnd, &framebufferWidth, &framebufferHeight);
+
 /* Setup */
-glrInit(sWindowWidth, sWindowHeight);
+glrInit(framebufferWidth, framebufferHeight);
 glrInitCamera(&camera, cameraPos, cameraFront, cameraUp, 0.05f);
 glrAttachCamera(&camera);
 glfwSetCursorPosCallback(wnd, processGLFWMouse);
@@ -97,8 +101,8 @@ glrInitMesh
     36, 
     NULL, 
     0, 
-    "..\\Assets\\Textures\\container2.png",
-    "..\\Assets\\Textures\\container2_specular.png"
+    "../Assets/Textures/container2.png",
+    "../Assets/Textures/container2_specular.png"
     );
 
 glrInitMesh

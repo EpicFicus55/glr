@@ -2,8 +2,11 @@
 #include "glr_types.h"
 #include "glr_utils.h"
 
-#define GLR_MODELS_DIR		"..\\Assets\\Models\\"
-
+#ifdef __linux__
+	#define GLR_MODELS_DIR		"../Assets/Models/"
+#else
+	#define GLR_MODELS_DIR		"..\\Assets\\Models\\"
+#endif
 /*
  * Loads a mesh for rendering
  */

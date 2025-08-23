@@ -147,8 +147,8 @@ for(unsigned int i = 0; i < 6; i++)
 		return (uint32_t)(-1);
 	}
 	
-	texDim.width = max(texDim.width, width);
-	texDim.height = max(texDim.height, height);
+	texDim.width = MAX(texDim.width, width);
+	texDim.height = MAX(texDim.height, height);
 	
 	}
 

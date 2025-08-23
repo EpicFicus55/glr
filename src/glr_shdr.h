@@ -2,7 +2,11 @@
 
 #include "cglm/cglm.h"
 
-#define GLR_SHADER_DIR "..\\src\\glsl\\"
+#ifdef __linux__
+	#define GLR_SHADER_DIR "../src/glsl/"
+#else
+	#define GLR_SHADER_DIR "..\\src\\glsl\\"
+#endif
 
 /*
  * Compiles and links a shader program based 

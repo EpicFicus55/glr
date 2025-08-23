@@ -139,10 +139,10 @@ __gl(glCreateFramebuffers(1, &GLR_core.framebuffer.fbo));
 
 /* Create the color attachment */
 __gl(glCreateTextures(GL_TEXTURE_2D, 1, &GLR_core.framebuffer.colorAttachment));
-__gl(glTextureStorage2D(GLR_core.framebuffer.colorAttachment, 1, GL_RGB8, width, height));
+__gl(glTextureStorage2D(GLR_core.framebuffer.colorAttachment, 1, GL_RGB8, GLR_core.windowWidth, GLR_core.windowHeight));
 
 __gl(glCreateRenderbuffers(1, &GLR_core.framebuffer.rbo));
-__gl(glNamedRenderbufferStorage(GLR_core.framebuffer.rbo, GL_DEPTH24_STENCIL8, width, height));
+__gl(glNamedRenderbufferStorage(GLR_core.framebuffer.rbo, GL_DEPTH24_STENCIL8, GLR_core.windowWidth, GLR_core.windowHeight));
 
 /* Bind the color attachment */
 __gl(glNamedFramebufferTexture(GLR_core.framebuffer.fbo, GL_COLOR_ATTACHMENT0, GLR_core.framebuffer.colorAttachment, 0));
@@ -262,7 +262,7 @@ void glrInitScene
 {
 __gl(glClearColor
 		(
-		0.1f, /* Placeholder colors */
+		0.81f, /* Placeholder colors */
 		0.1f,
 		0.1f,
 		0.0f

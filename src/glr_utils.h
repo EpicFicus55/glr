@@ -15,3 +15,8 @@
 #else
 	#define	__gl( stmt ) (stmt)
 #endif
+
+#if defined(__linux__)
+		#define MAX(a, b) (a < b ? b : a)
+		#define MIN(a, b) (a < b ? a : b)
+#endif
