@@ -9,6 +9,7 @@
 #include "glr_vertex_data.h"
 #include "glr_core.h"
 #include "glr_camera.h"
+#include "obj_loader.h"
 
 static const uint32_t  sWindowHeight = 600;
 static const uint32_t  sWindowWidth = 600;
@@ -69,6 +70,7 @@ glrMeshType containerMesh2 = { 0 };
 glrMeshType lightMesh = { 0 };
 glrLightSourceType lightSource = { 0 };
 glrTerrainMeshType terrainMesh = { 0 };
+glrPos3Type* cubeData = NULL;
 
 /* This is necessary on Wayland */
 glfwGetFramebufferSize(wnd, &framebufferWidth, &framebufferHeight);
@@ -80,11 +82,13 @@ glrAttachCamera(&camera);
 glfwSetCursorPosCallback(wnd, processGLFWMouse);
 
 /* Initialize objects in the scene */
-//glrInitTerrain
-//    (
-//    &terrainMesh,
-//    "..\\Assets\\Heightmaps\\iceland_heightmap.png"
-//    );
+uint32_t cnt = glr_load_obj("../Assets/Models/cube/cube.obj", &cubeData);
+
+glrInitTerrain
+   (
+   &terrainMesh,
+   "../Assets/Heightmaps/iceland_heightmap.png"
+   );
 glrInitModel
     (
     &backpackModel,
@@ -110,7 +114,7 @@ glrInitMesh
     &lightMesh,
     lightPos,
     GLR_POS3_TYPE,
-    cubeData3p,
+    cubeData,
     36,
     NULL,
     0,
@@ -145,7 +149,7 @@ while(!glfwWindowShouldClose(wnd))
     /* Render the objects in the scene */
     glrRenderModel(&backpackModel);
     glrRenderMesh(&containerMesh2);
-    //glrRenderTerrainMesh(&terrainMesh);
+    glrRenderTerrainMesh(&terrainMesh);
     glrRenderSkybox(&skybox);
 
     glrFinishRender();

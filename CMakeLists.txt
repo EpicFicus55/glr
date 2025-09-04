@@ -10,6 +10,7 @@ add_executable(glr
     src/glr_texture.c
     src/glr_camera.c
     src/glr_mesh.c
+    src/obj_loader.c
     )
 
 add_subdirectory(glfw)
